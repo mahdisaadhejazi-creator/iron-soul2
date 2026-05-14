@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="pc"></canvas>
+
+<!-- ===== IRON SOUL SPLASH ===== -->
+<div id="splash">
+  <div class="splash-logo">
+    <div class="splash-logo-glow"></div>
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer ring -->
+      <circle cx="100" cy="100" r="95" fill="none" stroke="#2a1f08" stroke-width="2"/>
+      <circle cx="100" cy="100" r="88" fill="none" stroke="#4a3510" stroke-width="1"/>
+      <!-- Gold ring animated -->
+      <circle cx="100" cy="100" r="91" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"/>
+      <!-- Background circle -->
+      <circle cx="100" cy="100" r="85" fill="#05040a"/>
+      <!-- Inner decorative rings -->
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#1a1208" stroke-width="1"/>
+      <circle cx="100" cy="100" r="76" fill="none" stroke="#2a1f08" stroke-width="0.5"/>
+      <!-- Top spike -->
+      <polygon points="100,5 105,22 100,18 95,22" fill="url(#goldGrad)" opacity="0.9"/>
+      <!-- Bottom spike -->
+      <polygon points="100,195 105,178 100,182 95,178" fill="url(#goldGrad)" opacity="0.9"/>
+      <!-- Left spike -->
+      <polygon points="5,100 22,95 18,100 22,105" fill="url(#goldGrad)" opacity="0.9"/>
+      <!-- Right spike -->
+      <polygon points="195,100 178,95 182,100 178,105" fill="url(#goldGrad)" opacity="0.9"/>
+      <!-- Corner diamonds -->
+      <polygon points="30,30 35,25 40,30 35,35" fill="#b8860b" opacity="0.7"/>
+      <polygon points="170,30 165,25 160,30 165,35" fill="#b8860b" opacity="0.7"/>
+      <polygon points="30,170 35,175 40,170 35,165" fill="#b8860b" opacity="0.7"/>
+      <polygon points="170,170 165,175 160,170 165,165" fill="#b8860b" opacity="0.7"/>
+      <!-- Sword vertical -->
+      <rect x="97" y="30" width="6" height="105" rx="3" fill="url(#swordGrad)"/>
+      <polygon points="100,18 104,35 100,32 96,35" fill="url(#goldGrad)"/>
+      <rect x="95" y="95" width="10" height="4" rx="2" fill="#d4af37" opacity="0.6"/>
+      <!-- S left -->
+      <path d="M60,70 Q60,58 72,58 L88,58 Q96,58 96,66 Q96,74 88,76 L72,80 Q60,84 60,94 Q60,104 72,104 L88,104 Q96,104 96,96" fill="none" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- S right -->
+      <path d="M104,96 Q104,108 116,108 L132,108 Q140,108 140,100 Q140,92 132,90 L116,86 Q104,82 104,72 Q104,62 116,62 L132,62 Q140,62 140,70" fill="none" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Glow overlay -->
+      <circle cx="100" cy="100" r="60" fill="url(#glowGrad)" opacity="0.15"/>
+      <!-- Bottom icons row -->
+      <text x="60" y="172" font-size="10" fill="#4a3510" text-anchor="middle">⚔</text>
+      <text x="80" y="172" font-size="10" fill="#4a3510" text-anchor="middle">◆</text>
+      <text x="100" y="172" font-size="10" fill="#4a3510" text-anchor="middle">◈</text>
+      <text x="120" y="172" font-size="10" fill="#4a3510" text-anchor="middle">◆</text>
+      <text x="140" y="172" font-size="10" fill="#4a3510" text-anchor="middle">✦</text>
+      <defs>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#b8860b"/>
+          <stop offset="50%" stop-color="#f5d06e"/>
+          <stop offset="100%" stop-color="#b8860b"/>
+        </linearGradient>
+        <linearGradient id="swordGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#6b4c0a"/>
+          <stop offset="50%" stop-color="#f5d06e"/>
+          <stop offset="100%" stop-color="#6b4c0a"/>
+        </linearGradient>
+        <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#d4af37"/>
+          <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+  <div class="splash-title">IRON SOUL</div>
+  <div class="splash-subtitle">Life RPG · Fitness Tracker</div>
+  <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+  <div class="splash-tagline">BUILD · FOCUS · EVOLVE · ASCEND</div>
+</div>
+
+<div class="sidebar-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+
+<!-- Mobile header -->
+<div class="mobile-header" id="mobile-header">
+  <button class="mh-menu" onclick="toggleSidebar()">☰</button>
+  <div class="mh-logo">
+    <div class="mh-logo-icon">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" fill="#05040a" stroke="#2a1f08" stroke-width="1"/>
+        <rect x="18.5" y="6" width="3" height="22" rx="1.5" fill="url(#mGold)"/>
+        <path d="M8,14 Q8,10 12,10 L17,10 Q19.5,10 19.5,13 Q19.5,16 17,16.5 L12,17.5 Q8,18.5 8,22 Q8,26 12,26 L17,26 Q19.5,26 19.5,23" fill="none" stroke="url(#mGold)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M20.5,23 Q20.5,27 24.5,27 L29.5,27 Q32,27 32,24 Q32,21 29.5,20.5 L24.5,19.5 Q20.5,18.5 20.5,15 Q20.5,12 24.5,12 L29.5,12 Q32,12 32,15" fill="none" stroke="url(#mGold)" stroke-width="2.5" stroke-linecap="round"/>
+        <defs><linearGradient id="mGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#b8860b"/><stop offset="50%" stop-color="#f5d06e"/><stop offset="100%" stop-color="#b8860b"/></linearGradient></defs>
+      </svg>
+    </div>
+    <div class="mh-title">IRON SOUL</div>
+  </div>
+  <div class="mh-level" id="mh-level">Lv 1</div>
+</div>
+
+<div class="app">
+<nav class="sidebar" id="sidebar">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" fill="#05040a" stroke="#2a1f08" stroke-width="1"/>
+        <rect x="18.5" y="6" width="3" height="22" rx="1.5" fill="url(#sGold)"/>
+        <path d="M8,14 Q8,10 12,10 L17,10 Q19.5,10 19.5,13 Q19.5,16 17,16.5 L12,17.5 Q8,18.5 8,22 Q8,26 12,26 L17,26 Q19.5,26 19.5,23" fill="none" stroke="url(#sGold)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M20.5,23 Q20.5,27 24.5,27 L29.5,27 Q32,27 32,24 Q32,21 29.5,20.5 L24.5,19.5 Q20.5,18.5 20.5,15 Q20.5,12 24.5,12 L29.5,12 Q32,12 32,15" fill="none" stroke="url(#sGold)" stroke-width="2.5" stroke-linecap="round"/>
+        <defs><linearGradient id="sGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#b8860b"/><stop offset="50%" stop-color="#f5d06e"/><stop offset="100%" stop-color="#b8860b"/></linearGradient></defs>
+      </svg>
+    </div>
+    <div><div class="logo-title">IRON SOUL</div><div class="logo-sub">Life RPG · v6.2</div></div>
+  </div>
+  <div class="nav">
+    <div class="nav-sec">الرئيسية</div>
+    <button class="nb active" onclick="G('dashboard',this)"><span class="nb-icon">🏠</span>Dashboard</button>
+    <button class="nb" onclick="G('classes',this)"><span class="nb-icon">⚔️</span>Classes</button>
+    <button class="nb" onclick="G('evolution',this)"><span class="nb-icon">🌟</span>Evolution</button>
+    <div class="nav-sec">التتبع</div>
+    <button class="nb" onclick="G('nutrition',this)"><span class="nb-icon">🍗</span>التغذية</button>
+    <button class="nb" onclick="G('workout',this)"><span class="nb-icon">🏋️</span>التمارين</button>
+    <button class="nb" onclick="G('weight',this)"><span class="nb-icon">⚖️</span>الوزن</button>
+    <button class="nb" onclick="G('sleep',this)"><span class="nb-icon">😴</span>النوم</button>
+    <button class="nb" onclick="G('mood',this)"><span class="nb-icon">🧠</span>Mood</button>
+    <button class="nb" onclick="G('focus',this)"><span class="nb-icon">⏱️</span>Focus Timer</button>
+    <div class="nav-sec">RPG</div>
+    <button class="nb" onclick="G('quests',this)"><span class="nb-icon">📋</span>المهام</button>
+    <button class="nb" onclick="G('skilltree',this)"><span class="nb-icon">🌳</span>Skill Tree</button>
+    <button class="nb" onclick="G('boss',this)"><span class="nb-icon">👹</span>Boss Battles</button>
+    <button class="nb" onclick="G('zones',this)"><span class="nb-icon">🗺️</span>Zones</button>
+    <button class="nb" onclick="G('aura',this)"><span class="nb-icon">✨</span>Aura</button>
+    <div class="nav-sec">التقارير</div>
+    <button class="nb" onclick="G('reports',this)"><span class="nb-icon">📊</span>التقارير</button>
+    <button class="nb" onclick="G('memories',this)"><span class="nb-icon">💫</span>الذكريات</button>
+    <button class="nb" onclick="G('records',this)"><span class="nb-icon">🏆</span>الأرقام</button>
+    <button class="nb" onclick="G('seasonal',this)"><span class="nb-icon">🗓️</span>Seasonal</button>
+    <button class="nb" onclick="G('comeback',this)"><span class="nb-icon">🔄</span>Comeback</button>
+    <div class="nav-sec">النظام</div>
+    <button class="nb" onclick="G('achievements',this)"><span class="nb-icon">🎖️</span>الإنجازات</button>
+    <button class="nb" onclick="G('stats',this)"><span class="nb-icon">📈</span>الإحصائيات</button>
+    <button class="nb" onclick="G('settings',this)"><span class="nb-icon">⚙️</span>الإعدادات</button>
+  </div>
+  <div class="sb-bottom">
+    <div class="sb-name" id="sb-name">المحارب</div>
+    <div class="sb-rank" id="sb-rank">Rookie · Level 1</div>
+    <div class="sb-bar-wrap"><div class="sb-bar" id="sb-bar" style="width:0%"></div></div>
+    <div class="sb-xp" id="sb-xp">0 / 0 XP</div>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- DASHBOARD -->
+<div class="page active" id="page-dashboard">
+  <div class="ph"><div class="ph-title" id="greeting">مرحباً ⚔️</div><div class="ph-sub" id="date-str"></div></div>
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-top">
+      <div class="hero-left">
+        <div class="avatar"><div class="avatar-aura"></div><span id="hero-emoji">⚔️</span></div>
+        <div><div class="hero-name" id="hero-name">المحارب</div><div class="rank-badge" id="rank-badge">🥋 Rookie</div><div class="aura-pill" id="aura-pill">✨ Normal</div></div>
+      </div>
+      <div class="pills">
+        <div class="pill pill-gold" id="pill-level">Level 1</div>
+        <div class="pill pill-red" id="pill-streak">🔥 0</div>
+        <div class="pill pill-orange" id="pill-xp">0 XP</div>
+        <div class="pill pill-purple" id="pill-class">⚔️ Warrior</div>
+      </div>
+    </div>
+    <div class="xp-labels" style="margin-top:10px"><span style="font-weight:900;color:#d4af37">⚡ XP</span><span id="xp-vals" style="color:var(--text3)">0/0</span></div>
+    <div class="xp-track"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+  </div>
+  <div class="g4" style="margin-bottom:11px">
+    <div class="sm"><div class="sm-icon">💪</div><div class="sm-label">Strength</div><div class="sm-val" id="d-str" style="color:#fb923c">0</div></div>
+    <div class="sm"><div class="sm-icon">🧠</div><div class="sm-label">Discipline</div><div class="sm-val" id="d-disc" style="color:#a855f7">0</div></div>
+    <div class="sm"><div class="sm-icon">🥗</div><div class="sm-label">Nutrition</div><div class="sm-val" id="d-nutr" style="color:#22c55e">0</div></div>
+    <div class="sm"><div class="sm-icon">😴</div><div class="sm-label">Recovery</div><div class="sm-val" id="d-rec" style="color:#3b82f6">0</div></div>
+    <div class="sm"><div class="sm-icon">⚡</div><div class="sm-label">Focus</div><div class="sm-val" id="d-foc" style="color:#d4af37">0</div></div>
+    <div class="sm"><div class="sm-icon">😊</div><div class="sm-label">Mood</div><div class="sm-val" id="d-mood" style="color:#ec4899">--</div></div>
+  </div>
+  <div class="g2">
+    <div>
+      <div class="card"><div class="card-title">🍗 التغذية</div>
+        <div class="pb-wrap"><div class="pb-labels"><span>سعرات</span><span id="dd-cal">0/3000</span></div><div class="pb"><div class="pb-fill pb-orange" id="dd-cal-f" style="width:0%"></div></div></div>
+        <div class="pb-wrap"><div class="pb-labels"><span>بروتين</span><span id="dd-prot">0/120g</span></div><div class="pb"><div class="pb-fill pb-green" id="dd-prot-f" style="width:0%"></div></div></div>
+        <div class="pb-wrap"><div class="pb-labels"><span>ماء</span><span id="dd-water">0/2.5L</span></div><div class="pb"><div class="pb-fill pb-cyan" id="dd-water-f" style="width:0%"></div></div></div>
+      </div>
+      <div class="card"><div class="card-title">⚡ XP</div>
+        <div class="g4" style="margin-bottom:0">
+          <div class="sm"><div class="sm-label">اليوم</div><div class="sm-val orange" id="xp-d">0</div></div>
+          <div class="sm"><div class="sm-label">الأسبوع</div><div class="sm-val orange" id="xp-w">0</div></div>
+          <div class="sm"><div class="sm-label">الشهر</div><div class="sm-val orange" id="xp-m">0</div></div>
+          <div class="sm"><div class="sm-label">المجموع</div><div class="sm-val gold" id="xp-t">0</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card"><div class="card-title">📋 Daily Quests</div><div id="dash-quests"></div></div>
+      <div id="legendary-card" class="card" style="display:none;background:linear-gradient(135deg,rgba(212,175,55,.07),var(--bg3));border-color:rgba(212,175,55,.22)"><div class="flex-center"><span style="font-size:24px">👑</span><div><div style="font-size:13px;font-weight:900;color:#d4af37">LEGENDARY DAY!</div><div class="muted">أكملت كل الأهداف 🎊</div></div></div></div>
+      <div id="adaptive-card" class="card" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASSES -->
+<div class="page" id="page-classes">
+  <div class="ph"><div class="ph-title">⚔️ Classes / Builds</div></div>
+  <div class="card" style="margin-bottom:13px"><div class="card-title">✅ Build الحالي</div><div class="flex-center"><span style="font-size:26px" id="cc-icon">⚔️</span><div><div style="font-size:15px;font-weight:900" id="cc-name">Warrior</div><div class="muted" id="cc-desc">—</div></div></div></div>
+  <div class="classes-grid" id="classes-grid"></div>
+</div>
+
+<!-- EVOLUTION -->
+<div class="page" id="page-evolution">
+  <div class="ph"><div class="ph-title">🌟 Evolution</div></div>
+  <div class="card"><div class="card-title">Timeline</div><div class="evo-timeline" id="evo-timeline"></div></div>
+  <div class="card"><div class="card-title" id="evo-stage-title">—</div><div id="evo-stage-desc" class="muted" style="line-height:1.7;margin-bottom:10px"></div><div class="pb-wrap"><div class="pb-labels"><span>التالية</span><span id="evo-prog-lbl"></span></div><div class="pb"><div class="pb-fill pb-gold" id="evo-prog-bar" style="width:0%"></div></div></div></div>
+  <div class="card"><div class="card-title">المزايا</div><div id="evo-perks"></div></div>
+</div>
+
+<!-- NUTRITION -->
+<div class="page" id="page-nutrition">
+  <div class="ph"><div class="ph-title">🍗 التغذية</div></div>
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="card-title">➕ أضف وجبة</div>
+        <div class="preset-grid" id="preset-grid"></div>
+        <div class="divider"></div>
+        <div class="form-row"><div class="inp-group"><div class="inp-label">الوجبة</div><input type="text" id="mn" placeholder="رز ودجاج..." autocomplete="off"></div><div class="inp-group"><div class="inp-label">سعرات</div><input type="number" id="mc" placeholder="600" inputmode="numeric"></div></div>
+        <div class="form-row"><div class="inp-group"><div class="inp-label">بروتين</div><input type="number" id="mp" placeholder="40" inputmode="numeric"></div><div class="inp-group"><div class="inp-label">كارب</div><input type="number" id="mcr" placeholder="80" inputmode="numeric"></div><div class="inp-group"><div class="inp-label">دهون</div><input type="number" id="mf" placeholder="15" inputmode="numeric"></div></div>
+        <button class="btn btn-primary" onclick="addMeal()">➕ أضف (+15 XP)</button>
+      </div>
+      <div class="card"><div class="card-title">💧 الماء</div>
+        <div class="flex-between"><div><div class="bignum gold" id="water-val">0</div><div class="muted">لتر من <span id="water-goal-lbl">2.5</span></div></div><div class="sleep-ring sleep-ok" id="water-ring"><div class="sleep-num" id="water-pct">0%</div><div class="sleep-lbl">ماء</div></div></div>
+        <div class="pb-wrap" style="margin-top:9px"><div class="pb"><div class="pb-fill pb-cyan" id="water-bar" style="width:0%"></div></div></div>
+        <div class="water-btns"><button class="water-btn" onclick="addWater(.25)">+250ml</button><button class="water-btn" onclick="addWater(.5)">+500ml</button><button class="water-btn" onclick="addWater(1)">+1L</button><button class="water-btn" onclick="resetWater()">↺</button></div>
+      </div>
+    </div>
+    <div>
+      <div class="card"><div class="card-title">📊 ملخص</div>
+        <div class="flex-between" style="margin-bottom:10px"><div><div class="bignum gold" id="n-cal">0</div><div class="muted">من <span id="cal-goal-lbl">3000</span></div></div><div class="sleep-ring sleep-ok" id="nutr-ring"><div class="sleep-num" id="nutr-score">0%</div><div class="sleep-lbl">Nutrition</div></div></div>
+        <div class="pb-wrap"><div class="pb-labels"><span>سعرات</span><span id="n-cal-lbl"></span></div><div class="pb"><div class="pb-fill pb-orange" id="n-cal-b" style="width:0%"></div></div></div>
+        <div class="pb-wrap"><div class="pb-labels"><span>بروتين</span><span id="n-prot-lbl"></span></div><div class="pb"><div class="pb-fill pb-green" id="n-prot-b" style="width:0%"></div></div></div>
+        <div class="pb-wrap"><div class="pb-labels"><span>كارب</span><span id="n-carb-lbl"></span></div><div class="pb"><div class="pb-fill pb-blue" id="n-carb-b" style="width:0%"></div></div></div>
+        <div class="pb-wrap"><div class="pb-labels"><span>دهون</span><span id="n-fat-lbl"></span></div><div class="pb"><div class="pb-fill pb-purple" id="n-fat-b" style="width:0%"></div></div></div>
+      </div>
+      <div class="card"><div class="card-title">📝 الوجبات (<span id="meal-count">0</span>)</div><div id="meals-list"><div class="empty-state">لا وجبات</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- WORKOUT -->
+<div class="page" id="page-workout">
+  <div class="ph"><div class="ph-title">🏋️ التمارين</div></div>
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="card-title">➕ أضف تمرين</div>
+        <div class="inp-group"><div class="inp-label">التمرين</div>
+          <input type="text" id="en" placeholder="ابدأ الكتابة..." list="ex-list" autocomplete="off">
+          <datalist id="ex-list"><option value="بنش برس"><option value="إنكلايند بنش برس"><option value="ديكلايند بنش برس"><option value="فلاي دامبل"><option value="سكوات"><option value="ليج برس"><option value="ليج كيرل"><option value="رومانيان ديدلفت"><option value="لانج"><option value="ديدلفت"><option value="سحب ظهر بار"><option value="سحب ظهر دامبل"><option value="كيبل روي"><option value="بول أب"><option value="أوفرهيد برس"><option value="لترال ريز"><option value="فرونت ريز"><option value="فيس بول"><option value="شراغز"><option value="أرنولد برس"><option value="بايسبس بار"><option value="بايسبس دامبل"><option value="هامر كيرل"><option value="ترايسبس بوشداون"><option value="سكال كراشر"><option value="ديبس ترايسبس"><option value="كالف ريز"><option value="بطن كرانش"><option value="بلانك"><option value="سيت أب"><option value="ليج ريز"></datalist>
+        </div>
+        <div class="form-row"><div class="inp-group"><div class="inp-label">وزن (kg)</div><input type="number" id="ew" placeholder="80" inputmode="decimal"></div><div class="inp-group"><div class="inp-label">عدات</div><input type="number" id="er" placeholder="10" inputmode="numeric"></div><div class="inp-group"><div class="inp-label">مجموعات</div><input type="number" id="es" placeholder="4" inputmode="numeric"></div></div>
+        <div class="inp-group"><div class="inp-label">العضلة</div><select id="em"><option value="">اختر</option><option value="صدر">صدر</option><option value="ظهر">ظهر</option><option value="أرجل">أرجل</option><option value="أكتاف">أكتاف</option><option value="بايسبس">بايسبس</option><option value="ترايسبس">ترايسبس</option><option value="بطن">بطن</option><option value="كالف">كالف</option></select></div>
+        <button class="btn btn-primary" onclick="addWorkout()">➕ أضف (+20 XP)</button>
+      </div>
+      <div class="card"><div class="card-title">📊 إحصائيات</div><div class="g4" style="margin-bottom:0"><div class="sm"><div class="sm-label">الحجم</div><div class="sm-val gold" id="tot-vol">0</div></div><div class="sm"><div class="sm-label">التمارين</div><div class="sm-val" id="ex-count">0</div></div><div class="sm"><div class="sm-label">PRs</div><div class="sm-val gold" id="pr-count">0</div></div></div></div>
+    </div>
+    <div><div class="card"><div class="card-title">📝 السجل (<span id="workout-count">0</span>)</div><div id="workout-list"><div class="empty-state">لا تمارين</div></div></div></div>
+  </div>
+</div>
+
+<!-- WEIGHT -->
+<div class="page" id="page-weight">
+  <div class="ph"><div class="ph-title">⚖️ الوزن</div></div>
+  <div class="g2">
+    <div>
+      <div class="card"><div class="card-title">➕ سجّل</div><div class="form-row"><div class="inp-group"><div class="inp-label">الوزن (كجم)</div><input type="number" id="wi" placeholder="72.5" step="0.1" inputmode="decimal"></div><div class="inp-group"><div class="inp-label">ملاحظة</div><input type="text" id="wn" placeholder="اختياري"></div></div><button class="btn btn-primary" onclick="addWeight()">⚖️ سجّل (+10 XP)</button></div>
+      <div class="card"><div class="card-title">📊 ملخص</div><div class="g4" style="margin-bottom:0"><div class="sm"><div class="sm-label">الحالي</div><div class="sm-val gold" id="curr-w">--</div></div><div class="sm"><div class="sm-label">البداية</div><div class="sm-val" id="start-w">--</div></div><div class="sm"><div class="sm-label">التغيير</div><div class="sm-val" id="w-change">--</div></div><div class="sm"><div class="sm-label">تسجيلات</div><div class="sm-val" id="w-count">0</div></div></div></div>
+    </div>
+    <div>
+      <div class="card"><div class="card-title">📈 المسار</div><div class="wchart" id="weight-chart"><div class="empty-state" style="margin:auto">لا بيانات</div></div></div>
+      <div class="card"><div class="card-title">📝 السجل</div><div id="weight-log"><div class="empty-state">لا بيانات</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLEEP -->
+<div class="page" id="page-sleep">
+  <div class="ph"><div class="ph-title">😴 النوم</div></div>
+  <div class="g2">
+    <div>
+      <div class="card"><div class="card-title">➕ سجّل</div><div class="form-row"><div class="inp-group"><div class="inp-label">الساعات</div><input type="number" id="sh" placeholder="8" step="0.5" min="0" max="24" inputmode="decimal"></div><div class="inp-group"><div class="inp-label">الجودة</div><select id="sq"><option value="5">ممتاز ⭐⭐⭐⭐⭐</option><option value="4">جيد جداً ⭐⭐⭐⭐</option><option value="3" selected>جيد ⭐⭐⭐</option><option value="2">سيء ⭐⭐</option><option value="1">سيء جداً ⭐</option></select></div></div><button class="btn btn-primary" onclick="addSleep()">😴 سجّل (+20 XP)</button></div>
+    </div>
+    <div>
+      <div class="card"><div class="card-title">💙 Recovery</div><div class="flex-center" style="margin-bottom:10px"><div class="sleep-ring sleep-ok" id="sleep-ring"><div class="sleep-num" id="sleep-score">--</div><div class="sleep-lbl">Recovery</div></div><div><div class="bignum blue" id="sleep-hrs">--</div><div class="muted">ساعة</div><div id="sleep-status" class="muted" style="margin-top:2px"></div></div></div><div class="pb-wrap"><div class="pb-labels"><span>Recovery</span><span id="rec-lbl">0%</span></div><div class="pb"><div class="pb-fill pb-blue" id="rec-bar" style="width:0%"></div></div></div></div>
+      <div class="card"><div class="card-title">📝 سجل النوم</div><div id="sleep-log"><div class="empty-state">لم تسجل</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MOOD -->
+<div class="page" id="page-mood">
+  <div class="ph"><div class="ph-title">🧠 Mood</div></div>
+  <div class="g2">
+    <div>
+      <div class="card"><div class="card-title">😊 كيف حالك؟</div>
+        <div class="mood-selector">
+          <div class="mood-btn" data-mood="5" onclick="selectMood(this)"><div class="mood-icon">🔥</div><div class="mood-label">أسطوري</div></div>
+          <div class="mood-btn" data-mood="4" onclick="selectMood(this)"><div class="mood-icon">😊</div><div class="mood-label">جيد</div></div>
+          <div class="mood-btn" data-mood="3" onclick="selectMood(this)"><div class="mood-icon">😐</div><div class="mood-label">عادي</div></div>
+          <div class="mood-btn" data-mood="2" onclick="selectMood(this)"><div class="mood-icon">😔</div><div class="mood-label">تعبان</div></div>
+          <div class="mood-btn" data-mood="1" onclick="selectMood(this)"><div class="mood-icon">💀</div><div class="mood-label">محطم</div></div>
+        </div>
+        <div class="inp-group"><div class="inp-label">ملاحظة</div><input type="text" id="mood-note" placeholder="سبب مزاجك..."></div>
+        <button class="btn btn-primary" onclick="logMood()">💾 سجّل (+10 XP)</button>
+      </div>
+    </div>
+    <div>
+      <div class="card"><div class="card-title">اليوم</div><div class="flex-center" style="padding:12px 0"><div style="font-size:42px" id="mood-today-icon">--</div><div><div style="font-size:15px;font-weight:900" id="mood-today-label">لم تسجل</div><div class="muted" id="mood-today-note"></div></div></div></div>
+      <div class="card"><div class="card-title">📝 سجل</div><div id="mood-history-list"><div class="empty-state">لم تسجل</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOCUS -->
+<div class="page" id="page-focus">
+  <div class="ph"><div class="ph-title">⏱️ Focus Timer</div></div>
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="timer-mode-btns">
+          <button class="tmode-btn active" onclick="setTimerMode('pomodoro',this)">🍅 Pomodoro</button>
+          <button class="tmode-btn" onclick="setTimerMode('short',this)">☕ استراحة</button>
+          <button class="tmode-btn" onclick="setTimerMode('deep',this)">🔥 Deep Work</button>
+          <button class="tmode-btn" onclick="setTimerMode('custom',this)">⚙️ مخصص</button>
+        </div>
+        <div id="custom-time-row" style="display:none;margin-bottom:9px"><div class="inp-group"><div class="inp-label">المدة (دقيقة)</div><input type="number" id="custom-mins" placeholder="30" min="1" max="180" inputmode="numeric"></div></div>
+        <div style="text-align:center;padding:20px 16px">
+          <div class="timer-circle" id="timer-circle"><div class="timer-time" id="timer-time">25:00</div><div class="timer-label-t" id="timer-label-txt">Pomodoro</div></div>
+          <div class="pb-wrap" style="margin-bottom:14px"><div class="pb"><div class="pb-fill pb-gold" id="timer-progress" style="width:0%"></div></div></div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:11px">
+            <button class="btn btn-primary" style="width:auto;padding:11px 20px" id="timer-start-btn" onclick="toggleTimer()">▶️ ابدأ</button>
+            <button class="btn btn-secondary" onclick="resetTimer()">↺ إعادة</button>
+          </div>
+        </div>
+        <div class="inp-group"><div class="inp-label">موضوع الجلسة</div><input type="text" id="focus-topic" placeholder="دراسة، عمل، قراءة..."></div>
+      </div>
+    </div>
+    <div>
+      <div class="card"><div class="card-title">📊 إحصائيات</div><div class="g4" style="margin-bottom:0"><div class="sm"><div class="sm-label">جلسات اليوم</div><div class="sm-val gold" id="focus-sessions">0</div></div><div class="sm"><div class="sm-label">XP</div><div class="sm-val orange" id="focus-xp">0</div></div><div class="sm"><div class="sm-label">دقائق</div><div class="sm-val" id="focus-mins">0</div></div><div class="sm"><div class="sm-label">إجمالي</div><div class="sm-val purple" id="focus-total">0</div></div></div></div>
+      <div class="card"><div class="card-title">📝 الجلسات</div><div id="session-log"><div class="empty-state">لا جلسات</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTS -->
+<div class="page" id="page-quests">
+  <div class="ph"><div class="ph-title">📋 المهام</div></div>
+  <div class="g2">
+    <div>
+      <div class="card"><div class="card-title">☀️ Daily Quests</div><div id="daily-quests-full"></div></div>
+      <div class="card"><div class="card-title">🎲 مهام عشوائية</div><div id="random-quests"></div><button class="btn btn-secondary btn-sm" style="margin-top:7px;width:100%" onclick="rerollRQ()">🎲 تغيير</button></div>
+      <div class="card"><div class="card-title">📅 Weekly</div><div id="weekly-quests"></div></div>
+    </div>
+    <div>
+      <div class="card"><div class="card-title">📊 التقدم</div>
+        <div class="flex-between" style="margin-bottom:6px"><span class="muted">Daily</span><span class="gold" style="font-size:13px;font-weight:900" id="q-daily-prog">0/0</span></div>
+        <div class="pb-wrap"><div class="pb"><div class="pb-fill pb-gold" id="q-daily-bar" style="width:0%"></div></div></div>
+        <div class="divider"></div>
+        <div class="flex-between" style="margin-bottom:6px"><span class="muted">Random</span><span class="gold" style="font-size:13px;font-weight:900" id="q-random-prog">0/0</span></div>
+        <div class="pb-wrap"><div class="pb"><div class="pb-fill pb-purple" id="q-random-bar" style="width:0%"></div></div></div>
+        <div class="divider"></div>
+        <div class="flex-between" style="margin-bottom:6px"><span class="muted">Weekly</span><span class="gold" style="font-size:13px;font-weight:900" id="q-weekly-prog">0/0</span></div>
+        <div class="pb-wrap"><div class="pb"><div class="pb-fill pb-blue" id="q-weekly-bar" style="width:0%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILL TREE -->
+<div class="page" id="page-skilltree"><div class="ph"><div class="ph-title">🌳 Skill Tree</div></div><div class="flex-between" style="margin-bottom:10px"><div class="flex-center"><span>⭐</span><div><div class="gold" style="font-size:13px;font-weight:900" id="skill-pts-display">0 نقطة</div><div class="muted">من الإنجازات</div></div></div></div><div class="skill-tree" id="skill-tree-container"></div></div>
+
+<!-- BOSS -->
+<div class="page" id="page-boss"><div class="ph"><div class="ph-title">👹 Boss Battles</div></div><div id="active-boss-section" style="display:none;margin-bottom:10px"></div><div id="boss-list"></div></div>
+
+<!-- ZONES -->
+<div class="page" id="page-zones"><div class="ph"><div class="ph-title">🗺️ Zones</div></div><div class="zone-grid" id="zone-grid"></div><div class="card" style="margin-top:10px"><div class="card-title" id="zone-detail-title">—</div><div id="zone-detail-content"></div></div></div>
+
+<!-- AURA -->
+<div class="page" id="page-aura"><div class="ph"><div class="ph-title">✨ Aura</div></div><div class="card" style="margin-bottom:10px"><div class="card-title">حالتك</div><div class="flex-center"><div style="font-size:42px;transition:all .5s" id="cur-aura-icon">😐</div><div><div style="font-size:16px;font-weight:900" id="cur-aura-name">Normal</div><div class="muted" id="cur-aura-desc"></div></div></div></div><div class="aura-grid" id="aura-grid"></div></div>
+
+<!-- REPORTS -->
+<div class="page" id="page-reports"><div class="ph"><div class="ph-title">📊 التقارير</div></div><div class="tabs"><button class="tab active" onclick="switchRT('weekly',this)">أسبوعي</button><button class="tab" onclick="switchRT('monthly',this)">شهري</button><button class="tab" onclick="switchRT('charts',this)">الرسوم</button></div><div id="report-weekly"><div id="wrc"></div></div><div id="report-monthly" style="display:none"><div id="mrc"></div></div><div id="report-charts" style="display:none"><div class="g2"><div class="card"><div class="card-title">🕷️ Radar</div><div style="display:flex;justify-content:center;padding:5px 0"><canvas id="radar-canvas" width="200" height="200"></canvas></div></div><div class="card"><div class="card-title">🔥 Heatmap</div><div class="heatmap" id="heatmap"></div></div></div><div class="card"><div class="card-title">📈 XP الأسابيع</div><div class="bar-chart" id="xp-chart"></div></div></div></div>
+
+<!-- MEMORIES -->
+<div class="page" id="page-memories"><div class="ph"><div class="ph-title">💫 الذكريات</div></div><div id="memories-list"></div></div>
+
+<!-- RECORDS -->
+<div class="page" id="page-records">
+  <div class="ph"><div class="ph-title">🏆 الأرقام القياسية</div></div>
+  <div class="g2" style="margin-bottom:10px">
+    <div class="card"><div class="card-title">🔥 Streak</div><div class="g4" style="margin-bottom:0"><div class="sm"><div class="sm-label">أعلى</div><div class="sm-val red" id="pr-best-streak">0</div></div><div class="sm"><div class="sm-label">الحالي</div><div class="sm-val gold" id="pr-cur-streak">0</div></div></div></div>
+    <div class="card"><div class="card-title">⚡ XP</div><div class="g4" style="margin-bottom:0"><div class="sm"><div class="sm-label">أعلى يومي</div><div class="sm-val gold" id="pr-best-xp">0</div></div><div class="sm"><div class="sm-label">المجموع</div><div class="sm-val gold" id="pr-total-xp">0</div></div></div></div>
+  </div>
+  <div class="card" style="margin-bottom:10px"><div class="card-title">🏋️ أقوى تمرين</div><div class="pr-wall" id="pr-wall"></div></div>
+  <div class="card"><div class="card-title">📊 إحصائيات</div><div class="g4" style="margin-bottom:0"><div class="sm"><div class="sm-label">الوجبات</div><div class="sm-val green" id="pr-total-meals">0</div></div><div class="sm"><div class="sm-label">التمارين</div><div class="sm-val orange" id="pr-total-workouts">0</div></div><div class="sm"><div class="sm-label">Legendary</div><div class="sm-val gold" id="pr-legendary-days">0</div></div><div class="sm"><div class="sm-label">تركيز</div><div class="sm-val purple" id="pr-focus-sessions">0</div></div></div></div>
+</div>
+
+<!-- SEASONAL -->
+<div class="page" id="page-seasonal"><div class="ph"><div class="ph-title">🗓️ Seasonal</div></div><div id="seasonal-content"></div></div>
+
+<!-- COMEBACK -->
+<div class="page" id="page-comeback"><div class="ph"><div class="ph-title">🔄 Comeback</div></div><div class="comeback-card"><div style="font-size:28px;margin-bottom:6px">💪</div><div style="font-size:14px;font-weight:900;margin-bottom:4px;color:#fca5a5">أنت لم تنته</div><div id="comeback-status"></div></div><div class="card"><div class="card-title">خطة العودة</div><div id="comeback-stages"></div></div></div>
+
+<!-- ACHIEVEMENTS -->
+<div class="page" id="page-achievements">
+  <div class="ph"><div class="ph-title">🎖️ الإنجازات</div></div>
+  <div class="card" style="margin-bottom:10px">
+    <div class="flex-between" style="flex-wrap:wrap;gap:8px">
+      <div class="flex-center"><span style="font-size:26px">🏆</span><div><div class="bignum gold" id="ach-count">0</div><div class="muted">من <span id="ach-total">0</span></div></div></div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap">
+        <button class="btn btn-secondary btn-sm" onclick="filterAch('all',this)">الكل</button>
+        <button class="btn btn-secondary btn-sm" onclick="filterAch('unlocked',this)">✅</button>
+        <button class="btn btn-secondary btn-sm" onclick="filterAch('locked',this)">🔒</button>
+        <button class="btn btn-secondary btn-sm" onclick="filterAch('secret',this)">🌙</button>
+      </div>
+    </div>
+  </div>
+  <div class="ach-grid" id="ach-grid"></div>
+</div>
+
+<!-- STATS -->
+<div class="page" id="page-stats">
+  <div class="ph"><div class="ph-title">📈 الإحصائيات</div></div>
+  <div class="g4" style="margin-bottom:10px">
+    <div class="sm"><div class="sm-label">Strength</div><div class="sm-val" id="s-str" style="color:#fb923c">0</div></div>
+    <div class="sm"><div class="sm-label">Discipline</div><div class="sm-val" id="s-disc" style="color:#a855f7">0</div></div>
+    <div class="sm"><div class="sm-label">Nutrition</div><div class="sm-val" id="s-nutr" style="color:#22c55e">0</div></div>
+    <div class="sm"><div class="sm-label">Recovery</div><div class="sm-val" id="s-rec" style="color:#3b82f6">0</div></div>
+    <div class="sm"><div class="sm-label">Focus</div><div class="sm-val" id="s-foc" style="color:#d4af37">0</div></div>
+    <div class="sm"><div class="sm-label">Consistency</div><div class="sm-val gold" id="s-cons">0</div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="card-title">⚡ أهداف XP</div><div class="pb-wrap"><div class="pb-labels"><span>اليوم</span><span id="s-xpd"></span></div><div class="pb"><div class="pb-fill pb-gold" id="s-xpd-b" style="width:0%"></div></div></div><div class="pb-wrap"><div class="pb-labels"><span>الأسبوع</span><span id="s-xpw"></span></div><div class="pb"><div class="pb-fill pb-green" id="s-xpw-b" style="width:0%"></div></div></div></div>
+    <div class="card"><div class="card-title">🏋️ PRs</div><div id="prs-list"><div class="empty-state">سجّل تمارين</div></div></div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div class="page" id="page-settings">
+  <div class="ph"><div class="ph-title">⚙️ الإعدادات</div></div>
+  <div class="settings-section"><div class="settings-title">👤 الملف</div><div class="settings-row"><div><div class="sr-label">الاسم</div></div><input type="text" id="set-name" class="sr-input" placeholder="اسمك"></div><div class="settings-row"><div><div class="sr-label">الهدف</div></div><select id="set-goal" class="sr-input"><option value="bulk">زيادة كتلة</option><option value="cut">حرق دهون</option><option value="maintain">الحفاظ</option></select></div></div>
+  <div class="settings-section"><div class="settings-title">🍗 التغذية</div><div class="settings-row"><div><div class="sr-label">السعرات</div></div><input type="number" id="set-cal" class="sr-input" placeholder="3000" inputmode="numeric"></div><div class="settings-row"><div><div class="sr-label">البروتين</div></div><input type="number" id="set-prot" class="sr-input" placeholder="120" inputmode="numeric"></div><div class="settings-row"><div><div class="sr-label">الكارب</div></div><input type="number" id="set-carb" class="sr-input" placeholder="300" inputmode="numeric"></div><div class="settings-row"><div><div class="sr-label">الدهون</div></div><input type="number" id="set-fat" class="sr-input" placeholder="80" inputmode="numeric"></div><div class="settings-row"><div><div class="sr-label">الماء (L)</div></div><input type="number" id="set-water" class="sr-input" placeholder="2.5" step="0.25" inputmode="decimal"></div></div>
+  <div class="settings-section"><div class="settings-title">⚡ XP</div><div class="settings-row"><div><div class="sr-label">هدف اليوم</div></div><input type="number" id="set-xpd" class="sr-input" placeholder="200" inputmode="numeric"></div><div class="settings-row"><div><div class="sr-label">هدف الأسبوع</div></div><input type="number" id="set-xpw" class="sr-input" placeholder="1300" inputmode="numeric"></div></div>
+  <div class="settings-section"><div class="settings-title">🏋️ أيام التمرين</div><div class="settings-row" style="flex-direction:column;align-items:flex-start;gap:7px"><div class="days-grid" id="days-grid"><button class="day-btn" data-day="0" onclick="toggleDay(this)">الأحد</button><button class="day-btn" data-day="1" onclick="toggleDay(this)">الاثنين</button><button class="day-btn" data-day="2" onclick="toggleDay(this)">الثلاثاء</button><button class="day-btn" data-day="3" onclick="toggleDay(this)">الأربعاء</button><button class="day-btn" data-day="4" onclick="toggleDay(this)">الخميس</button><button class="day-btn" data-day="5" onclick="toggleDay(this)">الجمعة</button><button class="day-btn" data-day="6" onclick="toggleDay(this)">السبت</button></div></div></div>
+  <div class="settings-section"><div class="settings-title">🎮 RPG</div><div class="settings-row"><div><div class="sr-label">Level Up</div></div><label class="toggle"><input type="checkbox" id="set-lvlup" checked><span class="toggle-slider"></span></label></div><div class="settings-row"><div><div class="sr-label">Legendary Day</div></div><label class="toggle"><input type="checkbox" id="set-legendary" checked><span class="toggle-slider"></span></label></div></div>
+  <button class="btn btn-primary" style="max-width:250px" onclick="saveSettings()">💾 حفظ</button>
+  <div style="margin-top:9px"><button class="btn btn-secondary" onclick="if(confirm('حذف كل البيانات؟'))resetAll()">🗑️ إعادة تعيين</button></div>
+</div>
+
+</main>
+</div>
+
+<!-- Bottom Nav -->
+<div class="bottom-nav" id="bottom-nav">
+  <button class="bn-btn active" data-page="dashboard" onclick="G('dashboard',null);setBN(this)"><div class="bn-icon">🏠</div><div class="bn-label">الرئيسية</div></button>
+  <button class="bn-btn" data-page="nutrition" onclick="G('nutrition',null);setBN(this)"><div class="bn-icon">🍗</div><div class="bn-label">التغذية</div></button>
+  <button class="bn-btn" data-page="workout" onclick="G('workout',null);setBN(this)"><div class="bn-icon">🏋️</div><div class="bn-label">التمارين</div></button>
+  <button class="bn-btn" data-page="quests" onclick="G('quests',null);setBN(this)"><div class="bn-icon">📋</div><div class="bn-label">المهام</div></button>
+  <button class="bn-btn" data-page="achievements" onclick="G('achievements',null);setBN(this)"><div class="bn-icon">🎖️</div><div class="bn-label">الإنجازات</div></button>
+</div>
+
+<!-- OVERLAYS -->
+<div class="lvlup-overlay" id="lvlup"><div class="lvlup-card"><canvas id="lvlup-canvas" width="300" height="380" style="position:absolute;inset:0;pointer-events:none"></canvas><div class="lvlup-icon">⚔️</div><div class="lvlup-sub">LEVEL UP!</div><div class="lvlup-num" id="lu-num">2</div><div class="lvlup-rank" id="lu-rank">Rookie</div><button class="lvlup-close" onclick="document.getElementById('lvlup').classList.remove('show')">CONTINUE ⚔️</button></div></div>
+<div class="legendary-popup" id="legendary-popup"><div class="lp-card"><div class="lp-icon">👑</div><div class="lp-title">LEGENDARY DAY</div><div style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:13px">أكملت جميع أهدافك!</div><div class="lp-rewards"><span class="lp-reward">+300 XP</span><span class="lp-reward">👑 Badge</span></div><button class="lp-close" onclick="document.getElementById('legendary-popup').classList.remove('show')">🎉 احتفل!</button></div></div>
+<div class="ach-popup" id="ach-popup"><div class="ap-icon" id="ap-icon">🏆</div><div><div class="ap-title">إنجاز جديد!</div><div class="ap-name" id="ap-name">—</div><div class="ap-rarity" id="ap-rarity"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
